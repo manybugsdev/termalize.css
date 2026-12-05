@@ -11,6 +11,7 @@ termalize.css is a classless CSS library: it styles plain semantic HTML elements
 - Every animation must be disabled under `prefers-reduced-motion: reduce`.
 - Keep `print` styles free of CRT effects.
 - When adding element styles, add the element to `index.html` so the demo covers everything.
+- The `demo` CI job renders `index.html` in headless Chrome (light, dark, print, forced-colors) and uploads the PNGs as the `demo-screenshots` artifact; review them before merging a change that affects the look. Locally: `npm install --no-save playwright-core && node scripts/screenshot.mjs` (needs Chrome).
 - All documentation, comments and commit messages are in English.
 
 ## Releases

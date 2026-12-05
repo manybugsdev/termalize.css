@@ -21,3 +21,24 @@ jobs:
       - run: npm run build
       - name: Check that dist/ is up to date
         run: git diff --exit-code -- dist/ || (echo "::error::dist/ is stale. Run 'npm run build' and commit the result." && exit 1)
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Not a package dependency: only CI needs it, and it drives the runner's Chrome.
+      - run: npm install --no-save playwright-core@1.63.0
+      - name: Render the demo in light, dark, print and forced-colors modes
+        run: node scripts/screenshot.mjs
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: demo-screenshots
+          path: screenshots/
+          retention-days: 14

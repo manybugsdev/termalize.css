@@ -94,6 +94,11 @@ body::before {
 		radial-gradient(ellipse at center, transparent 60%, light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.45)) 100%);
 }
 
+/* Element rules below set `display`, which would beat the UA `[hidden]` rule. */
+[hidden]:not([hidden='until-found']) {
+	display: none !important;
+}
+
 ::selection {
 	background: var(--term-highlight);
 }
@@ -135,7 +140,7 @@ nav ul {
 	list-style: none;
 }
 
-nav ul li::before {
+nav ul > li::before {
 	content: none;
 }
 
@@ -297,7 +302,7 @@ ul {
 	list-style: none;
 }
 
-ul li::before {
+ul > li::before {
 	content: '*';
 	display: inline-block;
 	width: 3ch;
@@ -305,7 +310,7 @@ ul li::before {
 	color: var(--term-fg-dim);
 }
 
-ul ul li::before {
+ul ul > li::before {
 	content: '-';
 }
 
@@ -504,7 +509,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-	outline: none;
+	/* Transparent, not none: forced-colors mode drops box-shadow but shows outlines. */
+	outline: 1px solid transparent;
 	border-color: var(--term-fg);
 	box-shadow: 0 0 0 1px var(--term-fg), var(--term-glow);
 }
@@ -517,7 +523,8 @@ textarea::placeholder {
 
 input:user-invalid,
 textarea:user-invalid,
-select:user-invalid {
+select:user-invalid,
+[aria-invalid='true']:is(input, select, textarea) {
 	border-color: var(--term-error);
 }
 
@@ -577,7 +584,9 @@ input[type='reset']:hover,
 }
 
 button:active,
-input[type='submit']:active {
+input[type='button']:active,
+input[type='submit']:active,
+input[type='reset']:active {
 	transform: translateY(1px);
 }
 
@@ -589,9 +598,10 @@ textarea:disabled {
 	cursor: not-allowed;
 }
 
-button:disabled:hover {
+button:disabled:is(:hover, :active),
+input:is([type='button'], [type='submit'], [type='reset']):disabled:is(:hover, :active) {
 	background: transparent;
-	color: var(--term-fg);
+	transform: none;
 }
 
 ::file-selector-button {
@@ -610,12 +620,15 @@ meter {
 	border: 1px solid var(--term-fg-dim);
 }
 
-progress::-webkit-progress-bar {
+progress::-webkit-progress-bar,
+meter::-webkit-meter-bar {
 	background: var(--term-bg-alt);
 }
 
 progress::-webkit-progress-value,
-meter::-webkit-meter-optimum-value {
+meter::-webkit-meter-optimum-value,
+meter::-webkit-meter-suboptimum-value,
+meter::-webkit-meter-even-less-good-value {
 	background: repeating-linear-gradient(to right, var(--term-fg) 0 0.8ch, transparent 0.8ch 1ch);
 }
 

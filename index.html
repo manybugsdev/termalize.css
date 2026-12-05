@@ -51,6 +51,9 @@
 					<ul>
 						<li>Nested item</li>
 					</ul>
+					<ol>
+						<li>Nested ordered item</li>
+					</ol>
 				</li>
 			</ul>
 			<ol>
@@ -102,6 +105,8 @@
 					<legend>Login</legend>
 					<label for="user">Username</label>
 					<input id="user" type="text" placeholder="guest" required>
+					<label for="host">Host</label>
+					<input id="host" type="text" value="localhost:99999" aria-invalid="true">
 					<label for="pass">Password</label>
 					<input id="pass" type="password" placeholder="********">
 					<label for="shell">Shell</label>
@@ -118,6 +123,8 @@
 				</fieldset>
 				<label for="prog">Loading</label>
 				<progress id="prog" value="62" max="100">62%</progress>
+				<label for="disk">Disk usage</label>
+				<meter id="disk" value="0.85" low="0.5" high="0.8" optimum="0.2">85%</meter>
 				<button type="submit">Connect</button>
 				<button type="reset">Reset</button>
 				<button type="button" disabled>Disabled</button>

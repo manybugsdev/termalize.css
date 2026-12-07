@@ -35,6 +35,8 @@
 		<section id="typography">
 			<h2>Typography</h2>
 			<p>Text with <strong>strong</strong>, <em>emphasis</em>, <mark>mark</mark>, <code>inline code</code>, <kbd>Ctrl</kbd>+<kbd>C</kbd>, <small>small</small>, <del>deleted</del>, <ins>inserted</ins>, <abbr title="Cathode Ray Tube">CRT</abbr>, H<sub>2</sub>O and E=mc<sup>2</sup>.</p>
+			<p>Italic elements are underlined like on a terminal: <i>idiomatic</i>, <cite>Neuromancer</cite>, a <dfn>phosphor</dfn> glows, and <var>x</var> = <var>y</var> + 1.</p>
+			<address>Terminal Room 42, Basement Level</address>
 			<h3>Heading level 3</h3>
 			<h4>Heading level 4</h4>
 			<blockquote>
@@ -114,6 +116,12 @@
 						<option>bash</option>
 						<option>zsh</option>
 						<option>fish</option>
+					</select>
+					<label for="pkgs">Packages</label>
+					<select id="pkgs" multiple size="3">
+						<option selected>vim</option>
+						<option>emacs</option>
+						<option selected>tmux</option>
 					</select>
 					<label for="motd">Message</label>
 					<textarea id="motd" placeholder="Type here..."></textarea>

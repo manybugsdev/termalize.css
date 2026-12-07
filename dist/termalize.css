@@ -454,11 +454,19 @@ b {
 	color: var(--term-accent);
 }
 
+/* Terminals show italics as underline; do the same for every UA-italic element. */
 em,
-i {
+i,
+cite,
+dfn,
+var {
 	font-style: normal;
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
+}
+
+address {
+	font-style: normal;
 }
 
 mark {
@@ -756,6 +764,26 @@ select {
 	cursor: pointer;
 }
 
+/* Text-mode dropdown arrow drawn from currentColor inside the right padding. */
+select:not([multiple], [size]:not([size='1'])) {
+	background-image:
+		linear-gradient(45deg, transparent 50%, currentColor 50%),
+		linear-gradient(135deg, currentColor 50%, transparent 50%);
+	background-position:
+		right 2ch center,
+		right 1.5ch center;
+	background-size: 0.5ch 0.5ch;
+	background-repeat: no-repeat;
+}
+
+/* Selected rows in list boxes. A gradient, because Chrome paints over background-color. */
+@media (forced-colors: none) {
+	select option:checked {
+		background: linear-gradient(var(--term-highlight), var(--term-highlight));
+		color: var(--term-fg);
+	}
+}
+
 /* Native checkbox/radio, recolored. */
 input[type='checkbox'],
 input[type='radio'],
@@ -932,6 +960,37 @@ body {
 @media (prefers-reduced-motion: reduce) {
 	body {
 		animation: none;
+	}
+}
+
+/*
+More contrast: drop the glow, scanlines and flicker, and make dim text solid.
+*/
+
+@media (prefers-contrast: more) {
+	:root {
+		--term-fg-dim: currentColor;
+		--term-fg-faint: light-dark(
+			color-mix(in srgb, currentColor 80%, transparent),
+			color-mix(in srgb, currentColor 60%, transparent)
+		);
+		--term-glow: 0 0 transparent;
+		--term-scanline-opacity: 0;
+	}
+
+	body {
+		animation: none;
+	}
+
+	body::before {
+		content: none;
+	}
+}
+
+/* Forced colors drop gradient backgrounds, so let the dropdown use the native arrow. */
+@media (forced-colors: active) {
+	select:not([multiple], [size]:not([size='1'])) {
+		appearance: auto;
 	}
 }
 

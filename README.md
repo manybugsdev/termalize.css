@@ -99,10 +99,12 @@ for self-hosting, e.g. `npm install @fontsource/dotgothic16`.
 
 - Light and dark schemes (follows the OS by default)
 - CRT scanlines, vignette, glow and subtle flicker (disabled with `prefers-reduced-motion`)
+- High-contrast mode: `prefers-contrast: more` drops the glow, scanlines and flicker and shows dimmed text at full strength
+- Italic elements (`em`, `i`, `cite`, `dfn`, `var`) are underlined, as on a terminal
 - Markdown-style heading prefixes (`#`, `##`, `###`, …)
 - `[link]`-style nav, `[+]/[-]` details, `>` blockquotes
 - Shell prompt: `<pre><kbd>cmd</kbd></pre>` renders as `$ cmd`
-- Forms, tables, progress bars, dialogs
+- Forms (with a text-mode `select` arrow), tables, progress bars, dialogs
 - Images shown in grayscale
 - Print styles without CRT effects
 

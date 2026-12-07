@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/manybugsdev/termalize.css/compare/v0.2.1...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* add select arrow, high-contrast mode and consistent italics ([#9](https://github.com/manybugsdev/termalize.css/issues/9)) ([269acd6](https://github.com/manybugsdev/termalize.css/commit/269acd660fbf4d4c994b9a601d933300a331b97a)), closes [#8](https://github.com/manybugsdev/termalize.css/issues/8)
+
 ## [0.2.1](https://github.com/manybugsdev/termalize.css/compare/v0.2.0...v0.2.1) (2026-12-05)
 
 

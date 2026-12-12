@@ -368,9 +368,29 @@ nav a::after {
 	content: ']';
 }
 
+/* Current page: highlighted and bold, so it still shows without color. */
+nav a[aria-current]:not([aria-current='false']) {
+	background: var(--term-highlight);
+	color: var(--term-fg);
+	font-weight: bold;
+	text-decoration: none;
+}
+
 section,
 article {
 	margin-block: calc(var(--term-gap) * 1.5);
+}
+
+/* Side notes and callouts as a boxed panel. */
+aside {
+	margin: 0 0 var(--term-gap);
+	padding: 0.5rem 1.5ch;
+	background: var(--term-bg-alt);
+	border: 1px dashed var(--term-fg-dim);
+}
+
+aside > :last-child {
+	margin-bottom: 0;
 }
 
 /*

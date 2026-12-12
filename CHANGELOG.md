@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/manybugsdev/termalize.css/compare/v0.3.0...v0.4.0) (2026-12-12)
+
+
+### Features
+
+* style aside and the current page in nav ([#11](https://github.com/manybugsdev/termalize.css/issues/11)) ([a40d446](https://github.com/manybugsdev/termalize.css/commit/a40d4460cd60a5bdefbfd63bcd45bdfba00eb055))
+
 ## [0.3.0](https://github.com/manybugsdev/termalize.css/compare/v0.2.1...v0.3.0) (2026-12-07)
 
 
